@@ -24,7 +24,6 @@ public class ZonaRepositorio extends RepositorioBase<Zona> {
         if (mongoRepo != null) {
             long c = mongoRepo.count();
             if (c > 0) return mongoRepo.findAll();
-            // Si no hay documentos en Mongo pero sí hay datos en disco, intentar migrarlos
             try {
                 List<Zona> desdeArchivo = super.leerTodos();
                 if (!desdeArchivo.isEmpty()) {
@@ -32,12 +31,41 @@ public class ZonaRepositorio extends RepositorioBase<Zona> {
                     return desdeArchivo;
                 }
             } catch (Exception e) {
-                // Si el archivo .dat es incompatible (después de cambios), ignorar y usar Mongo
-                // Los datos iniciales se cargarán después en CargadorDatosIniciales
+                // Si el archivo .dat es incompatible, ignorar y usar Mongo
             }
             return mongoRepo.findAll();
         }
         return super.leerTodos();
+    }
+
+    /** Inserta o actualiza UNA zona sin borrar el resto de la coleccion. */
+    public synchronized Zona guardar(Zona zona) {
+        if (mongoRepo != null) {
+            return mongoRepo.save(zona);
+        }
+        List<Zona> zonas = super.leerTodos();
+        boolean reemplazada = false;
+        for (int i = 0; i < zonas.size(); i++) {
+            if (zonas.get(i).getId() != null && zonas.get(i).getId().equals(zona.getId())) {
+                zonas.set(i, zona);
+                reemplazada = true;
+                break;
+            }
+        }
+        if (!reemplazada) zonas.add(zona);
+        super.guardarTodos(zonas);
+        return zona;
+    }
+
+    /** Elimina UNA zona por ID. */
+    public synchronized void eliminarPorId(int id) {
+        if (mongoRepo != null) {
+            mongoRepo.deleteById(id);
+            return;
+        }
+        List<Zona> zonas = super.leerTodos();
+        zonas.removeIf(z -> z.getId() != null && z.getId() == id);
+        super.guardarTodos(zonas);
     }
 
     @Override

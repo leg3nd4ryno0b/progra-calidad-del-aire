@@ -56,38 +56,20 @@ public class MedicionServicio {
         List<Medicion> mediciones = listarTodas();
         medicion.setId(siguienteId(mediciones));
         medicion.setActiva(true);
-        mediciones.add(medicion);
-        repositorio.guardarTodos(mediciones);
-        return medicion;
+        return repositorio.guardar(medicion);
     }
 
     public Medicion editar(Medicion medicion) {
         validar(medicion);
-        List<Medicion> mediciones = listarTodas();
-        boolean encontrada = false;
-        for (int i = 0; i < mediciones.size(); i++) {
-            if (mediciones.get(i).getId() != null && mediciones.get(i).getId().equals(medicion.getId())) {
-                mediciones.set(i, medicion);
-                encontrada = true;
-                break;
-            }
-        }
-        if (!encontrada) {
-            throw new EntidadNoEncontradaException(
-                    "No existe la medición con ID " + medicion.getId());
-        }
-        repositorio.guardarTodos(mediciones);
-        return medicion;
+        obtenerPorId(medicion.getId()); // lanza excepcion si no existe
+        return repositorio.guardar(medicion);
     }
 
     /** Eliminación lógica: marca la medición como inactiva (activa = false). */
     public void eliminar(int id) {
-        List<Medicion> mediciones = listarTodas();
-        Medicion objetivo = mediciones.stream().filter(m -> m.getId() != null && m.getId() == id).findFirst()
-                .orElseThrow(() -> new EntidadNoEncontradaException(
-                        "No existe la medición con ID " + id));
+        Medicion objetivo = obtenerPorId(id);
         objetivo.setActiva(false);
-        repositorio.guardarTodos(mediciones);
+        repositorio.guardar(objetivo);
     }
 
     // ── Helpers ───────────────────────────────────────────────────────────

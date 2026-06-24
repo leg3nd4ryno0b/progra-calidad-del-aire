@@ -49,38 +49,20 @@ public class ZonaServicio {
         }
         validar(zona);
         zona.setId(siguienteId(zonas));
-        zonas.add(zona);
-        repositorio.guardarTodos(zonas);
-        return zona;
+        return repositorio.guardar(zona);
     }
 
     /** Edita una zona existente. */
     public Zona editar(Zona zona) {
         validar(zona);
-        List<Zona> zonas = listar();
-        boolean encontrada = false;
-        for (int i = 0; i < zonas.size(); i++) {
-            if (zonas.get(i).getId() != null && zonas.get(i).getId().equals(zona.getId())) {
-                zonas.set(i, zona);
-                encontrada = true;
-                break;
-            }
-        }
-        if (!encontrada) {
-            throw new EntidadNoEncontradaException("No existe la zona con ID " + zona.getId());
-        }
-        repositorio.guardarTodos(zonas);
-        return zona;
+        obtenerPorId(zona.getId()); // lanza excepcion si no existe
+        return repositorio.guardar(zona);
     }
 
     /** Elimina una zona por ID. */
     public void eliminar(int id) {
-        List<Zona> zonas = listar();
-        boolean removido = zonas.removeIf(z -> z.getId() != null && z.getId() == id);
-        if (!removido) {
-            throw new EntidadNoEncontradaException("No existe la zona con ID " + id);
-        }
-        repositorio.guardarTodos(zonas);
+        obtenerPorId(id); // lanza excepcion si no existe
+        repositorio.eliminarPorId(id);
     }
 
     /** Indica cuántas zonas faltan para cumplir el mínimo de la consigna. */

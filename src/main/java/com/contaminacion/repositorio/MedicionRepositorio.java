@@ -38,6 +38,36 @@ public class MedicionRepositorio extends RepositorioBase<Medicion> {
         return super.leerTodos();
     }
 
+    /** Inserta o actualiza UNA medicion sin borrar el resto de la coleccion. */
+    public synchronized Medicion guardar(Medicion medicion) {
+        if (mongoRepo != null) {
+            return mongoRepo.save(medicion);
+        }
+        List<Medicion> mediciones = super.leerTodos();
+        boolean reemplazada = false;
+        for (int i = 0; i < mediciones.size(); i++) {
+            if (mediciones.get(i).getId() != null && mediciones.get(i).getId().equals(medicion.getId())) {
+                mediciones.set(i, medicion);
+                reemplazada = true;
+                break;
+            }
+        }
+        if (!reemplazada) mediciones.add(medicion);
+        super.guardarTodos(mediciones);
+        return medicion;
+    }
+
+    /** Elimina UNA medicion por ID. */
+    public synchronized void eliminarPorId(int id) {
+        if (mongoRepo != null) {
+            mongoRepo.deleteById(id);
+            return;
+        }
+        List<Medicion> mediciones = super.leerTodos();
+        mediciones.removeIf(m -> m.getId() != null && m.getId() == id);
+        super.guardarTodos(mediciones);
+    }
+
     @Override
     public synchronized void guardarTodos(List<Medicion> entidades) {
         if (mongoRepo != null) {
