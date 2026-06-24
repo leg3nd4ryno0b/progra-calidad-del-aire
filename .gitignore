@@ -1,0 +1,28 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Vaadin
+node_modules/
+frontend/generated/
+src/main/frontend/generated/
+package.json
+package-lock.json
+pnpm-lock.yaml
+vite.generated.ts
+tsconfig.json
+types.d.ts
+
+# Datos persistidos en runtime
+datos/*.dat
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Sistema
+*.log

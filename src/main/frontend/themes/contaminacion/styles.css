@@ -1,0 +1,41 @@
+/* Tema del Sistema de Contaminación del Aire
+   Paleta inspirada en la calidad del aire: del verde limpio al rojo peligroso. */
+html {
+  --lumo-primary-color: #0e7c66;
+  --lumo-primary-color-50pct: rgba(14, 124, 102, 0.5);
+  --lumo-primary-color-10pct: rgba(14, 124, 102, 0.1);
+  --lumo-primary-text-color: #0b5e4d;
+
+  --aqi-buena: #2e9e5b;
+  --aqi-moderada: #c9a227;
+  --aqi-sensible: #e08a1e;
+  --aqi-daniina: #d4541e;
+  --aqi-muy-daniina: #b5283b;
+  --aqi-peligrosa: #6d2077;
+
+  --lumo-font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  --lumo-border-radius-m: 10px;
+  --lumo-border-radius-l: 14px;
+}
+
+.app-header-title {
+  font-weight: 700;
+  font-size: var(--lumo-font-size-l);
+  letter-spacing: -0.02em;
+}
+
+.kpi-card {
+  background: var(--lumo-base-color);
+  border: 1px solid var(--lumo-contrast-10pct);
+  border-radius: var(--lumo-border-radius-l);
+  padding: var(--lumo-space-m) var(--lumo-space-l);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.kpi-value { font-size: 2rem; font-weight: 700; line-height: 1; }
+.kpi-label { color: var(--lumo-secondary-text-color); font-size: var(--lumo-font-size-s); }
+
+.aqi-pill {
+  display: inline-flex; align-items: center; gap: .4em;
+  padding: .15em .7em; border-radius: 999px; color: #fff;
+  font-weight: 600; font-size: var(--lumo-font-size-s);
+}
