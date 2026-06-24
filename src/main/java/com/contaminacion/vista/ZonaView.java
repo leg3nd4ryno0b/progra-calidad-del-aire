@@ -89,7 +89,7 @@ public class ZonaView extends VerticalLayout {
     }
 
     private void abrirFormulario(Zona zona) {
-        boolean esNueva = zona.getId() == 0;
+        boolean esNueva = zona.getId() == null || zona.getId() == 0;
         Dialog dialog = new Dialog();
         dialog.setHeaderTitle(esNueva ? "Registrar zona" : "Editar zona #" + zona.getId());
         dialog.setWidth("420px");

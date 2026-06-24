@@ -112,7 +112,7 @@ public class MedicionView extends VerticalLayout {
             error("Primero debe registrar al menos una zona");
             return;
         }
-        boolean esNueva = medicion.getId() == 0;
+        boolean esNueva = medicion.getId() == null || medicion.getId() == 0;
         Dialog dialog = new Dialog();
         dialog.setHeaderTitle(esNueva ? "Registrar medición" : "Editar medición #" + medicion.getId());
         dialog.setWidth("640px");
@@ -122,7 +122,7 @@ public class MedicionView extends VerticalLayout {
         zona.setLabel("Zona");
         zona.setItems(zonas);
         zona.setItemLabelGenerator(Zona::getNombre);
-        zonas.stream().filter(z -> z.getId() == medicion.getIdZona()).findFirst()
+        zonas.stream().filter(z -> z.getId() != null && z.getId() == medicion.getIdZona()).findFirst()
                 .ifPresentOrElse(zona::setValue, () -> zona.setValue(zonas.get(0)));
 
         DatePicker fecha = new DatePicker("Fecha");
